@@ -113,7 +113,7 @@ class Storage:
             results = session.scalars(
                 select(ResultRow)
                 .where(ResultRow.run_id == row.id)
-                .order_by(ResultRow.id)
+                .order_by(ResultRow.question_id)
                 .options(selectinload(ResultRow.scores))
             )
             return RunData(
