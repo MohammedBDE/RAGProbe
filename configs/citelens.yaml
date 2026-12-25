@@ -1,0 +1,33 @@
+# CiteLens (the AI-PDF repository, expected next to this one).
+# AI-PDF has no HTTP endpoint, so RAGProbe starts a small bridge that imports its code.
+# Every question calls the Claude API with the key from AI-PDF's own .env file.
+#
+# To measure retrieval only, for free: add --retrieval-only to the command and run
+# RAGProbe with --no-judge. Answer and citation metrics mean nothing in that mode.
+name: citelens
+testset: data/citelens.jsonl
+docs_dir: ../AI-PDF/data/pdfs
+k: 5
+
+adapter:
+  type: http
+  url: http://127.0.0.1:8770/ask
+  timeout: 120
+
+launch:
+  cwd: ../AI-PDF
+  # This Python needs AI-PDF's requirements installed.
+  command: python ../RAGprobe/examples/bridges/ai_pdf.py --port 8770
+  env_file: .env
+  health_url: http://127.0.0.1:8770/health
+  startup_timeout: 180 # loading the embedding model takes a while
+
+execution:
+  concurrency: 2
+
+# Copied by hand from AI-PDF/src/config.py: update them when they change there.
+metadata:
+  model: claude-opus-5
+  chunk_size: 300
+  chunk_overlap: 50
+  top_k: 5
