@@ -5,6 +5,7 @@
 # To measure retrieval only, for free: add --retrieval-only to the command and run
 # RAGProbe with --no-judge. Answer and citation metrics mean nothing in that mode.
 name: citelens
+# Harder questions: add --testset data/citelens_hard.jsonl
 testset: data/citelens.jsonl
 docs_dir: ../AI-PDF/data/pdfs
 k: 5
