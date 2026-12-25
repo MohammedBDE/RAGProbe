@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 354" width="960" height="354" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>The 29 harder questions, one tile each</title>
+<rect x="0.5" y="0.5" width="959" height="353" rx="14" fill="#ffffff" stroke="#e2e2e8"/>
+<text x="40" y="52" font-size="24" fill="#191919" font-weight="700">The 29 harder questions, one tile each</text>
+<text x="40" y="80" font-size="15" fill="#666666">Answers graded by an LLM judge. The samples are too small to rank the languages.</text>
+<g transform="translate(40 100) scale(0.5)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="68" y="115" font-size="15" fill="#191919">Correct: 24</text>
+<g transform="translate(230 100) scale(0.5)"><rect width="40" height="40" rx="8" fill="#fbb315"/><path d="M12 20 H28" fill="none" stroke="#191919" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="258" y="115" font-size="15" fill="#191919">Partially correct: 2</text>
+<g transform="translate(420 100) scale(0.5)"><rect width="40" height="40" rx="8" fill="#dc3c3d"/><path d="M13 13 L27 27 M27 13 L13 27" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="448" y="115" font-size="15" fill="#191919">Incorrect: 3</text>
+<text x="40" y="180" font-size="16" fill="#191919" font-weight="600">Arabic</text>
+<g transform="translate(130 154) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(180 154) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(230 154) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(280 154) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(330 154) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(380 154) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(430 154) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(480 154) scale(1)"><rect width="40" height="40" rx="8" fill="#dc3c3d"/><path d="M13 13 L27 27 M27 13 L13 27" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(530 154) scale(1)"><rect width="40" height="40" rx="8" fill="#dc3c3d"/><path d="M13 13 L27 27 M27 13 L13 27" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="920" y="180" font-size="15" text-anchor="end" fill="#666666">7 of 9 correct</text>
+<text x="40" y="242" font-size="16" fill="#191919" font-weight="600">English</text>
+<g transform="translate(130 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(180 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(230 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(280 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(330 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(380 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(430 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(480 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(530 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(580 216) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(630 216) scale(1)"><rect width="40" height="40" rx="8" fill="#fbb315"/><path d="M12 20 H28" fill="none" stroke="#191919" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(680 216) scale(1)"><rect width="40" height="40" rx="8" fill="#dc3c3d"/><path d="M13 13 L27 27 M27 13 L13 27" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="920" y="242" font-size="15" text-anchor="end" fill="#666666">10 of 12 correct</text>
+<text x="40" y="304" font-size="16" fill="#191919" font-weight="600">Hebrew</text>
+<g transform="translate(130 278) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(180 278) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(230 278) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(280 278) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(330 278) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(380 278) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(430 278) scale(1)"><rect width="40" height="40" rx="8" fill="#0aac23"/><path d="M12 21 L18 27 L29 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(480 278) scale(1)"><rect width="40" height="40" rx="8" fill="#fbb315"/><path d="M12 20 H28" fill="none" stroke="#191919" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="920" y="304" font-size="15" text-anchor="end" fill="#666666">7 of 8 correct</text>
+</svg>
