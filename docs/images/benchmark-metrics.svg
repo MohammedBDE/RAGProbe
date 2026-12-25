@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 576" width="960" height="576" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<title>CiteLens AI: easy questions hide the weak spot</title>
+<rect x="0.5" y="0.5" width="959" height="575" rx="14" fill="#ffffff" stroke="#e2e2e8"/>
+<text x="40" y="52" font-size="24" fill="#191919" font-weight="700">CiteLens AI: easy questions hide the weak spot</text>
+<text x="40" y="80" font-size="15" fill="#666666">Same app, two test sets. The drop is in retrieval, and correctness follows it.</text>
+<rect x="40" y="104" width="14" height="14" rx="3" fill="#257de0"/>
+<text x="62" y="116" font-size="15" fill="#191919">Basic questions (12)</text>
+<rect x="280" y="104" width="14" height="14" rx="3" fill="#f47230"/>
+<text x="302" y="116" font-size="15" fill="#191919">Harder questions (29)</text>
+<path d="M200 148 V528" stroke="#ececf0"/>
+<text x="200" y="552" font-size="13" fill="#666666" text-anchor="middle">0%</text>
+<path d="M365 148 V528" stroke="#ececf0"/>
+<text x="365" y="552" font-size="13" fill="#666666" text-anchor="middle">25%</text>
+<path d="M530 148 V528" stroke="#ececf0"/>
+<text x="530" y="552" font-size="13" fill="#666666" text-anchor="middle">50%</text>
+<path d="M695 148 V528" stroke="#ececf0"/>
+<text x="695" y="552" font-size="13" fill="#666666" text-anchor="middle">75%</text>
+<path d="M860 148 V528" stroke="#ececf0"/>
+<text x="860" y="552" font-size="13" fill="#666666" text-anchor="middle">100%</text>
+<text x="184" y="183" font-size="15" fill="#191919" text-anchor="end" font-weight="600">Correctness</text>
+<path fill="#257de0" d="M200 156 h656.0 q4 0 4 4 v12 q0 4 -4 4 h-656.0 z"/>
+<text x="870" y="171" font-size="14" fill="#191919">100.0%</text>
+<path fill="#f47230" d="M200 178 h565.0 q4 0 4 4 v12 q0 4 -4 4 h-565.0 z"/>
+<text x="778.966" y="193" font-size="14" fill="#191919">86.2%</text>
+<text x="184" y="245" font-size="15" fill="#191919" text-anchor="end" font-weight="600">Faithfulness</text>
+<path fill="#257de0" d="M200 218 h656.0 q4 0 4 4 v12 q0 4 -4 4 h-656.0 z"/>
+<text x="870" y="233" font-size="14" fill="#191919">100.0%</text>
+<path fill="#f47230" d="M200 240 h639.7 q4 0 4 4 v12 q0 4 -4 4 h-639.7 z"/>
+<text x="853.69" y="255" font-size="14" fill="#191919">97.5%</text>
+<text x="184" y="307" font-size="15" fill="#191919" text-anchor="end" font-weight="600">Citation accuracy</text>
+<path fill="#257de0" d="M200 280 h656.0 q4 0 4 4 v12 q0 4 -4 4 h-656.0 z"/>
+<text x="870" y="295" font-size="14" fill="#191919">100.0%</text>
+<path fill="#f47230" d="M200 302 h656.0 q4 0 4 4 v12 q0 4 -4 4 h-656.0 z"/>
+<text x="870" y="317" font-size="14" fill="#191919">100.0%</text>
+<text x="184" y="369" font-size="15" fill="#191919" text-anchor="end" font-weight="600">Hit@5</text>
+<path fill="#257de0" d="M200 342 h656.0 q4 0 4 4 v12 q0 4 -4 4 h-656.0 z"/>
+<text x="870" y="357" font-size="14" fill="#191919">100.0%</text>
+<path fill="#f47230" d="M200 364 h569.9 q4 0 4 4 v12 q0 4 -4 4 h-569.9 z"/>
+<text x="783.913" y="379" font-size="14" fill="#191919">87.0%</text>
+<text x="184" y="431" font-size="15" fill="#191919" text-anchor="end" font-weight="600">Recall@5</text>
+<path fill="#257de0" d="M200 404 h656.0 q4 0 4 4 v12 q0 4 -4 4 h-656.0 z"/>
+<text x="870" y="419" font-size="14" fill="#191919">100.0%</text>
+<path fill="#f47230" d="M200 426 h541.2 q4 0 4 4 v12 q0 4 -4 4 h-541.2 z"/>
+<text x="755.217" y="441" font-size="14" fill="#191919">82.6%</text>
+<text x="184" y="493" font-size="15" fill="#191919" text-anchor="end" font-weight="600">MRR</text>
+<path fill="#257de0" d="M200 466 h556.0 q4 0 4 4 v12 q0 4 -4 4 h-556.0 z"/>
+<text x="770" y="481" font-size="14" fill="#191919">84.8%</text>
+<path fill="#f47230" d="M200 488 h469.5 q4 0 4 4 v12 q0 4 -4 4 h-469.5 z"/>
+<text x="683.478" y="503" font-size="14" fill="#191919">71.7%</text>
+</svg>
