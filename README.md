@@ -93,7 +93,7 @@ All three return the same structure. Only `answer` is required:
 
 RAGProbe stops the app when the run ends, fails or is interrupted with Ctrl+C. The app's output is saved in `.ragprobe/runs/<run id>/`. If something already answers at `health_url`, the run stops with an error, so you never test an old instance by accident.
 
-If your app has no suitable interface, write a small bridge instead of changing the app. [examples/bridges/ai_pdf.py](examples/bridges/ai_pdf.py) does this for a Streamlit app.
+If your app has no suitable interface, write a small bridge instead of changing the app. [examples/bridges/ai_pdf.py](examples/bridges/ai_pdf.py) does this for a Streamlit app, and [examples/bridges/supporthub.py](examples/bridges/supporthub.py) for a helpdesk API that needs a login. The SupportHub bridge creates a ticket for every question, so point it at a test database.
 
 ## Test sets
 
