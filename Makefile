@@ -4,12 +4,12 @@ install:
 	pip install -e ".[dashboard,dev]"
 
 format:
-	black src tests examples
-	ruff check --fix src tests examples
+	black src tests examples scripts
+	ruff check --fix src tests examples scripts
 
 lint:
-	black --check src tests examples
-	ruff check src tests examples
+	black --check src tests examples scripts
+	ruff check src tests examples scripts
 
 test:
 	pytest -n auto
