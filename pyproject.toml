@@ -52,7 +52,7 @@ target-version = ["py311"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "tests"]
+src = ["src", "tests", "examples/bridges"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "D1", "ANN", "SIM", "RUF"]
@@ -66,6 +66,7 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D", "ANN"]
+"examples/**" = ["ANN401", "D102"]
 "src/ragprobe/judge/prompts.py" = ["E501"] # prompts read better unwrapped
 
 [tool.ruff.lint.flake8-bugbear]
