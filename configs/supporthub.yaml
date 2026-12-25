@@ -1,0 +1,31 @@
+# SupportHub, through a bridge that turns each question into a ticket.
+#
+# Before running:
+#   1. Start a SEPARATE test instance of SupportHub with seeded data. A full run creates
+#      one ticket per question.
+#   2. Set SUPPORTHUB_URL, SUPPORTHUB_EMAIL and SUPPORTHUB_PASSWORD in .env.
+#
+# To measure retrieval only: add --retrieval-only to the command and run RAGProbe with
+# --no-judge. That mode creates no tickets.
+# SupportHub returns no quotes, so citation_presence is always 0 and says nothing here.
+name: supporthub
+testset: data/supporthub.jsonl
+k: 3 # SupportHub gives its model three articles
+
+adapter:
+  type: http
+  url: http://127.0.0.1:8771/ask
+  timeout: 180
+
+launch:
+  command: "{python} examples/bridges/supporthub.py --port 8771"
+  health_url: http://127.0.0.1:8771/health
+  startup_timeout: 30
+
+execution:
+  concurrency: 2
+
+# Copied by hand from SupportHub: update them when they change there.
+metadata:
+  model: claude-opus-5
+  retrieval: full text (vector search when VOYAGE_API_KEY is set)
