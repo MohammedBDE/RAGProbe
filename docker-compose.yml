@@ -1,0 +1,29 @@
+# docker compose run --rm cli run --target configs/demo.yaml --no-judge
+# docker compose up dashboard        -> http://localhost:8501
+#
+# Ports are published on localhost only: neither service has authentication.
+x-ragprobe: &ragprobe
+  build: .
+  image: ragprobe
+  volumes:
+    - runs:/data
+
+services:
+  cli:
+    <<: *ragprobe
+    profiles: [cli]
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+  dashboard:
+    <<: *ragprobe
+    command: [dashboard, --host, 0.0.0.0]
+    ports: ["127.0.0.1:8501:8501"]
+
+  api:
+    <<: *ragprobe
+    command: [serve, --host, 0.0.0.0]
+    ports: ["127.0.0.1:8000:8000"]
+
+volumes:
+  runs:
