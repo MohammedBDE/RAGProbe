@@ -37,7 +37,8 @@ def demo_config(tmp_path, project_root):
 def invoke(*args, code=0):
     result = runner.invoke(cli.app, [str(arg) for arg in args])
     assert result.exit_code == code, result.output
-    return result.output
+    # Long paths wrap messages at different places on each machine.
+    return " ".join(result.output.split())
 
 
 def stored_run_ids():
