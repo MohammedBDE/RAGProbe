@@ -27,6 +27,7 @@ class AdapterError(RagProbeError):
     def __init__(self, message: str, *, retryable: bool = False) -> None:
         super().__init__(message)
         self.retryable = retryable
+        self.attempts = 1
 
 
 class JudgeError(RagProbeError):
