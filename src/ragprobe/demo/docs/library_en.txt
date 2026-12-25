@@ -1,0 +1,8 @@
+Cedar Hill Library is a fictional public library used to demonstrate RAGProbe. The library opened in 1987 in a former railway station. It holds about 42,000 printed books on three floors. The children's section is on the ground floor next to the main entrance.
+The library is open from Sunday to Thursday between 9:00 and 20:00. On Friday it closes at 13:00. It is closed on Saturday.
+
+Membership is free for residents of the town. Visitors from other towns pay an annual fee of 60 shekels. A new membership card is issued on the spot and requires a photo ID.
+Members may borrow up to six books at a time. The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book. The fine for a late return is half a shekel per day for each book.
+
+The second floor has four study rooms. Each study room seats up to eight people and can be reserved for two hours. Reservations are made on the library website at most seven days in advance.
+Printing costs 40 agorot per black and white page. Colour printing is not available. Wireless internet is free and does not require a password.
