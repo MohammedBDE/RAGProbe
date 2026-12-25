@@ -1,6 +1,22 @@
 # RAGProbe
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Claude API](https://img.shields.io/badge/Judge-Claude%20API-D97757?logo=anthropic&logoColor=white)](https://www.anthropic.com/)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![SQLite](https://img.shields.io/badge/Storage-SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](Dockerfile)
+[![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](https://github.com/MohammedBDE/RAGProbe)
+[![CI](https://github.com/MohammedBDE/RAGProbe/actions/workflows/ci.yml/badge.svg)](https://github.com/MohammedBDE/RAGProbe/actions/workflows/ci.yml)
+
 RAGProbe runs a test set against any RAG application, measures answer quality in Arabic, Hebrew and English, and fails the pull request when quality drops.
+
+![Quality of CiteLens AI on 12 basic and 29 harder questions. Correctness falls from 100% to 86.2% and recall@5 from 100% to 82.6%.](docs/images/benchmark-metrics.svg)
+
+These are real runs against [CiteLens AI](https://github.com/MohammedBDE/CiteLens-AI). See [Results](#results) for the full numbers and how far to trust them.
+
+## How it works
 
 ```mermaid
 flowchart LR
@@ -30,7 +46,9 @@ ragprobe run --target configs/demo.yaml --no-judge
 ragprobe dashboard
 ```
 
-The demo app contains no language model. It finds passages with BM25 and returns the best matching sentence, and it gets some questions wrong, so there is something to look at.
+![The dashboard: every metric of a run with the number of questions behind it](docs/images/dashboard.jpg)
+
+The screenshot shows the CiteLens run on the harder questions. The demo app contains no language model. It finds passages with BM25 and returns the best matching sentence, and it gets some questions wrong, so there is something to look at.
 
 To add the judge metrics, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY`, and leave out `--no-judge`. The judge calls a paid API. Each run prints its approximate judge cost, and repeated answers come from a cache.
 
@@ -178,7 +196,7 @@ To accept a new quality level, run with `--export baselines/demo.json` and commi
 
 ## Results
 
-[CiteLens](configs/citelens.yaml), a RAG app that answers questions about PDFs with citations, measured on 25 December 2026 with two test sets:
+[CiteLens AI](https://github.com/MohammedBDE/CiteLens-AI), a RAG app that answers questions about PDFs with citations, measured on 25 December 2026 with two test sets ([config](configs/citelens.yaml)):
 
 | Metric | [Basic questions](data/citelens.jsonl) | [Harder questions](data/citelens_hard.jsonl) |
 |---|---|---|
@@ -191,6 +209,8 @@ To accept a new quality level, run with `--export baselines/demo.json` and commi
 | Median latency | 2.4 s (12) | 5.4 s (29) |
 
 Correctness by language:
+
+![The 29 harder questions, one tile each: 24 correct, 2 partially correct, 3 incorrect](docs/images/benchmark-outcomes.svg)
 
 | Test set | Arabic | English | Hebrew |
 |---|---|---|---|
@@ -206,7 +226,9 @@ The number of questions is in brackets. Retrieval metrics leave out questions th
 - The samples are small and cover two short documents, 12 pages in total. The differences between languages are too small to rank them.
 - Each test set was run once.
 - The judge has not been compared with human labels. As a rough check, it graded 11 deliberately wrong or incomplete answers and marked none of them correct.
-- The PDFs are part of the CiteLens project and are not included here.
+- The PDFs are not included here, so the runs cannot be repeated from this repository alone.
+
+[scripts/make_benchmark_charts.py](scripts/make_benchmark_charts.py) draws the charts from exported runs.
 
 ## Limitations
 
