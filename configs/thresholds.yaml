@@ -1,0 +1,16 @@
+# Limits for `ragprobe gate`. Changes are absolute: max_drop 0.05 allows 0.90 -> 0.85.
+# A listed metric must have been measured, so the judge metrics stay commented out
+# until your CI runs the judge.
+metrics:
+  hit@5: { max_drop: 0.05 }
+  recall@5: { max_drop: 0.05 }
+  mrr: { max_drop: 0.05 }
+  citation_accuracy: { max_drop: 0.05 }
+  citation_presence: { max_drop: 0.05 }
+  error_rate: { max_increase: 0 }
+  # correctness: { max_drop: 0.05, min: 0.7 }
+  # faithfulness: { max_drop: 0.05 }
+  # latency_p95_ms: { max_increase_pct: 25 }
+
+# Fail when more than this share of the baseline's questions is no longer scored.
+max_unscored: 0.1
