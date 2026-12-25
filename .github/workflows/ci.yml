@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.11" }
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dashboard,dev]"
+      - run: black --check src tests examples
+      - run: ruff check src tests examples
+      - run: pytest -n auto
+
+  # Runs the demo app and fails when its quality drops below the committed baseline.
+  # No judge, so no API key: this also works for pull requests from forks.
+  quality-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install .
+      - run: >
+          ragprobe run --target configs/demo.yaml --no-judge
+          --git-commit "$GITHUB_SHA" --export candidate.json
+      - run: ragprobe report candidate.json --out report.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: evaluation
+          path: |
+            candidate.json
+            report.html
+      - run: >
+          ragprobe gate --run candidate.json --baseline baselines/demo.json
+          --thresholds configs/thresholds.yaml
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose build cli
+      - run: docker compose run --rm cli run --target configs/demo.yaml --no-judge
