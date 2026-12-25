@@ -1,0 +1,19 @@
+# The built-in demo app. RAGProbe starts it, tests it and stops it again.
+name: demo
+testset: data/examples/demo.jsonl
+docs_dir: src/ragprobe/demo/docs
+k: 5
+
+adapter:
+  type: http
+  url: http://127.0.0.1:8765/ask
+  timeout: 15
+
+launch:
+  command: "{python} -m ragprobe.demo --port 8765"
+  health_url: http://127.0.0.1:8765/health
+  startup_timeout: 60
+
+metadata:
+  model: none (extractive BM25 baseline)
+  sentences_per_chunk: 2
