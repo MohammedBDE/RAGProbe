@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+
+# RAGProbe local data (database, run folders, reports)
+.ragprobe/
+
+# Editors
+.vscode/
+.idea/
