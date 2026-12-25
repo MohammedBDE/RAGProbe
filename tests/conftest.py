@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import json
 import socket
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 
+from ragprobe.config import Pricing
+from ragprobe.judge import Judge, ProviderReply
 from ragprobe.models import TestItem
 from ragprobe.storage import (
     ResultRecord,
@@ -93,3 +97,39 @@ def make_run():
         return RunData(run=RunInfo.model_validate({**values, **overrides}), results=list(results))
 
     return build
+
+
+class FakeProvider:
+    """A judge provider that replays scripted verdicts and records what it was asked."""
+
+    name = "fake"
+    model = "fake-judge"
+    settings = "none"
+
+    def __init__(self, reply):
+        self.reply = reply
+        self.calls = []
+
+    def check(self):
+        pass
+
+    def complete(self, system, user, schema):
+        self.calls.append(json.loads(user))
+        value = self.reply(schema, self.calls[-1]) if callable(self.reply) else self.reply
+        if isinstance(value, Exception):
+            raise value
+        return ProviderReply(schema.model_validate(value), input_tokens=1000, output_tokens=100)
+
+
+@pytest.fixture
+def make_judge(storage):
+    def build(reply):
+        pricing = Pricing(input_per_mtok=1, output_per_mtok=10)
+        return Judge(FakeProvider(reply), storage, pricing=pricing, concurrency=2)
+
+    return build
+
+
+@pytest.fixture
+def project_root():
+    return Path(__file__).parent.parent
