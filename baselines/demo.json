@@ -1,0 +1,3293 @@
+{
+  "run": {
+    "id": "20261225-130849-demo-851a",
+    "target_name": "demo",
+    "status": "completed",
+    "started_at": "2026-12-25T11:08:49.279286Z",
+    "finished_at": "2026-12-25T11:08:53.039572Z",
+    "error": null,
+    "testset_path": "data/examples/demo.jsonl",
+    "testset_hash": "696134c14ff58357",
+    "config_snapshot": {
+      "name": "demo",
+      "testset": "data/examples/demo.jsonl",
+      "docs_dir": "src/ragprobe/demo/docs",
+      "k": 5,
+      "adapter": {
+        "type": "http",
+        "url": "http://127.0.0.1:8765/ask",
+        "timeout": 15
+      },
+      "launch": {
+        "command": "{python} -m ragprobe.demo --port 8765",
+        "health_url": "http://127.0.0.1:8765/health",
+        "startup_timeout": 60
+      },
+      "metadata": {
+        "model": "none (extractive BM25 baseline)",
+        "sentences_per_chunk": 2
+      },
+      "effective": {
+        "k": 5,
+        "execution": {
+          "concurrency": 4,
+          "retries": 2,
+          "backoff": 1.0
+        }
+      }
+    },
+    "git_commit": null,
+    "ragprobe_version": "0.1.0",
+    "judge_model": null,
+    "judge_prompt_version": null,
+    "reviewed_only": false,
+    "artifacts_dir": ".ragprobe/runs/20261225-130849-demo-851a"
+  },
+  "results": [
+    {
+      "question_id": "ar-01",
+      "question": "متى افتُتح المتحف؟",
+      "reference_answer": "افتُتح المتحف عام 1994.",
+      "reference_sources": [
+        {
+          "source": "museum_ar.txt",
+          "page": 1
+        }
+      ],
+      "language": "ar",
+      "tags": [
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+      "contexts": [
+        {
+          "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+          "source": "museum_ar.txt",
+          "page": 3
+        }
+      ],
+      "citations": [
+        {
+          "quote": "افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+          "source": "museum_ar.txt",
+          "page": 1
+        }
+      ],
+      "raw_output": {
+        "answer": "افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+        "contexts": [
+          {
+            "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+            "source": "museum_ar.txt",
+            "page": 3
+          }
+        ],
+        "citations": [
+          {
+            "quote": "افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+            "source": "museum_ar.txt",
+            "page": 1
+          }
+        ]
+      },
+      "latency_ms": 3.6780000000362634,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 4
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 4
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 4
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+                "source": "museum_ar.txt",
+                "page": 1,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "ar-02",
+      "question": "كم سعر التذكرة للطلاب؟",
+      "reference_answer": "15 شيكلًا عند إبراز بطاقة طالب سارية.",
+      "reference_sources": [
+        {
+          "source": "museum_ar.txt",
+          "page": 2
+        }
+      ],
+      "language": "ar",
+      "tags": [
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "سعر التذكرة المخفضة للطلاب 15 شيكلًا عند إبراز بطاقة طالب سارية.",
+      "contexts": [
+        {
+          "text": "سعر تذكرة الدخول للبالغين 30 شيكلًا. سعر التذكرة المخفضة للطلاب 15 شيكلًا عند إبراز بطاقة طالب سارية.",
+          "source": "museum_ar.txt",
+          "page": 2
+        }
+      ],
+      "citations": [
+        {
+          "quote": "سعر التذكرة المخفضة للطلاب 15 شيكلًا عند إبراز بطاقة طالب سارية.",
+          "source": "museum_ar.txt",
+          "page": 2
+        }
+      ],
+      "raw_output": {
+        "answer": "سعر التذكرة المخفضة للطلاب 15 شيكلًا عند إبراز بطاقة طالب سارية.",
+        "contexts": [
+          {
+            "text": "سعر تذكرة الدخول للبالغين 30 شيكلًا. سعر التذكرة المخفضة للطلاب 15 شيكلًا عند إبراز بطاقة طالب سارية.",
+            "source": "museum_ar.txt",
+            "page": 2
+          }
+        ],
+        "citations": [
+          {
+            "quote": "سعر التذكرة المخفضة للطلاب 15 شيكلًا عند إبراز بطاقة طالب سارية.",
+            "source": "museum_ar.txt",
+            "page": 2
+          }
+        ]
+      },
+      "latency_ms": 4.327500000272266,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 1
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 1
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 1
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "سعر التذكرة المخفضة للطلاب 15 شيكلًا عند إبراز بطاقة طالب سارية.",
+                "source": "museum_ar.txt",
+                "page": 2,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "ar-03",
+      "question": "هل يفتح المتحف يوم الجمعة؟",
+      "reference_answer": "لا، المتحف مغلق يوم الجمعة.",
+      "reference_sources": [
+        {
+          "source": "museum_ar.txt",
+          "page": 1
+        }
+      ],
+      "language": "ar",
+      "tags": [
+        "hours",
+        "negation"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "يغلق المتحف يوم الجمعة.",
+      "contexts": [
+        {
+          "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "الدخول مجاني للأطفال دون سن السادسة. تُنظَّم جولات إرشادية بالعربية كل يوم ثلاثاء في الساعة الرابعة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 2
+        },
+        {
+          "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+          "source": "museum_ar.txt",
+          "page": 3
+        },
+        {
+          "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+          "source": "museum_ar.txt",
+          "page": 1
+        }
+      ],
+      "citations": [
+        {
+          "quote": "يغلق المتحف يوم الجمعة.",
+          "source": "museum_ar.txt",
+          "page": 1
+        }
+      ],
+      "raw_output": {
+        "answer": "يغلق المتحف يوم الجمعة.",
+        "contexts": [
+          {
+            "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "الدخول مجاني للأطفال دون سن السادسة. تُنظَّم جولات إرشادية بالعربية كل يوم ثلاثاء في الساعة الرابعة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 2
+          },
+          {
+            "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+            "source": "museum_ar.txt",
+            "page": 3
+          },
+          {
+            "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+            "source": "museum_ar.txt",
+            "page": 1
+          }
+        ],
+        "citations": [
+          {
+            "quote": "يغلق المتحف يوم الجمعة.",
+            "source": "museum_ar.txt",
+            "page": 1
+          }
+        ]
+      },
+      "latency_ms": 7.690500000080647,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "يغلق المتحف يوم الجمعة.",
+                "source": "museum_ar.txt",
+                "page": 1,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "ar-04",
+      "question": "كم تستغرق الجولة الإرشادية؟",
+      "reference_answer": "خمسًا وسبعين دقيقة.",
+      "reference_sources": [
+        {
+          "source": "museum_ar.txt",
+          "page": 2
+        }
+      ],
+      "language": "ar",
+      "tags": [
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "تستغرق الجولة الإرشادية خمسًا وسبعين دقيقة.",
+      "contexts": [
+        {
+          "text": "تستغرق الجولة الإرشادية خمسًا وسبعين دقيقة. يجب حجز الجولات للمجموعات التي تزيد على عشرة أشخاص قبل ثلاثة أيام على الأقل.",
+          "source": "museum_ar.txt",
+          "page": 2
+        }
+      ],
+      "citations": [
+        {
+          "quote": "تستغرق الجولة الإرشادية خمسًا وسبعين دقيقة.",
+          "source": "museum_ar.txt",
+          "page": 2
+        }
+      ],
+      "raw_output": {
+        "answer": "تستغرق الجولة الإرشادية خمسًا وسبعين دقيقة.",
+        "contexts": [
+          {
+            "text": "تستغرق الجولة الإرشادية خمسًا وسبعين دقيقة. يجب حجز الجولات للمجموعات التي تزيد على عشرة أشخاص قبل ثلاثة أيام على الأقل.",
+            "source": "museum_ar.txt",
+            "page": 2
+          }
+        ],
+        "citations": [
+          {
+            "quote": "تستغرق الجولة الإرشادية خمسًا وسبعين دقيقة.",
+            "source": "museum_ar.txt",
+            "page": 2
+          }
+        ]
+      },
+      "latency_ms": 5.864699999619916,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 1
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 1
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 1
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "تستغرق الجولة الإرشادية خمسًا وسبعين دقيقة.",
+                "source": "museum_ar.txt",
+                "page": 2,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "ar-05",
+      "question": "هل أستطيع التقاط الصور داخل المتحف؟",
+      "reference_answer": "نعم، يُسمح بالتصوير داخل القاعات لكن دون فلاش.",
+      "reference_sources": [
+        {
+          "source": "museum_ar.txt",
+          "page": 3
+        }
+      ],
+      "language": "ar",
+      "tags": [
+        "paraphrase"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "لم أجد الإجابة في الوثائق.",
+      "contexts": [
+        {
+          "text": "يُسمح بالتصوير داخل القاعات دون استخدام الفلاش. يُمنع إدخال الطعام والمشروبات إلى قاعات العرض.",
+          "source": "museum_ar.txt",
+          "page": 3
+        },
+        {
+          "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+          "source": "museum_ar.txt",
+          "page": 3
+        },
+        {
+          "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+          "source": "museum_ar.txt",
+          "page": 1
+        }
+      ],
+      "citations": [],
+      "raw_output": {
+        "answer": "لم أجد الإجابة في الوثائق.",
+        "contexts": [
+          {
+            "text": "يُسمح بالتصوير داخل القاعات دون استخدام الفلاش. يُمنع إدخال الطعام والمشروبات إلى قاعات العرض.",
+            "source": "museum_ar.txt",
+            "page": 3
+          },
+          {
+            "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+            "source": "museum_ar.txt",
+            "page": 3
+          },
+          {
+            "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+            "source": "museum_ar.txt",
+            "page": 1
+          }
+        ],
+        "citations": []
+      },
+      "latency_ms": 5.898399999750836,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "citation_accuracy",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the answer has no citations",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "ar-06",
+      "question": "أين يمكنني ترك حقيبتي؟",
+      "reference_answer": "في خزائن مجانية قرب المدخل.",
+      "reference_sources": [
+        {
+          "source": "museum_ar.txt",
+          "page": 3
+        }
+      ],
+      "language": "ar",
+      "tags": [
+        "paraphrase"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "لم أجد الإجابة في الوثائق.",
+      "contexts": [],
+      "citations": [],
+      "raw_output": {
+        "answer": "لم أجد الإجابة في الوثائق.",
+        "contexts": [],
+        "citations": []
+      },
+      "latency_ms": 3.2658999998602667,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": null,
+            "retrieved": 0
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": null,
+            "retrieved": 0
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": null,
+            "retrieved": 0
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the answer has no citations",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "ar-07",
+      "question": "ما أقدم قطعة في المتحف؟",
+      "reference_answer": "جرة فخارية من العصر البرونزي.",
+      "reference_sources": [
+        {
+          "source": "museum_ar.txt",
+          "page": 3
+        }
+      ],
+      "language": "ar",
+      "tags": [],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+      "contexts": [
+        {
+          "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+          "source": "museum_ar.txt",
+          "page": 3
+        },
+        {
+          "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+          "source": "museum_ar.txt",
+          "page": 1
+        }
+      ],
+      "citations": [
+        {
+          "quote": "أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+          "source": "museum_ar.txt",
+          "page": 3
+        }
+      ],
+      "raw_output": {
+        "answer": "أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+        "contexts": [
+          {
+            "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+            "source": "museum_ar.txt",
+            "page": 3
+          },
+          {
+            "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+            "source": "museum_ar.txt",
+            "page": 1
+          }
+        ],
+        "citations": [
+          {
+            "quote": "أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+            "source": "museum_ar.txt",
+            "page": 3
+          }
+        ]
+      },
+      "latency_ms": 3.052400000342459,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 4
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 4
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 4
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+                "source": "museum_ar.txt",
+                "page": 3,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "ar-08",
+      "question": "كم عدد زوار المتحف سنويًا؟",
+      "reference_answer": "لا تذكر الوثائق عدد الزوار.",
+      "reference_sources": [],
+      "language": "ar",
+      "tags": [
+        "unanswerable"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "لم أجد الإجابة في الوثائق.",
+      "contexts": [
+        {
+          "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+          "source": "museum_ar.txt",
+          "page": 1
+        },
+        {
+          "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+          "source": "museum_ar.txt",
+          "page": 3
+        },
+        {
+          "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+          "source": "museum_ar.txt",
+          "page": 1
+        }
+      ],
+      "citations": [],
+      "raw_output": {
+        "answer": "لم أجد الإجابة في الوثائق.",
+        "contexts": [
+          {
+            "text": "يغلق المتحف يوم الجمعة. يفتح المتحف يوم السبت من الساعة الثانية عشرة ظهرًا حتى الخامسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "يضم المتحف نحو 1,200 قطعة أثرية موزعة على خمس قاعات. يفتح المتحف أبوابه من الأحد إلى الخميس من الساعة العاشرة صباحًا حتى السادسة مساءً.",
+            "source": "museum_ar.txt",
+            "page": 1
+          },
+          {
+            "text": "توجد خزائن مجانية لحفظ الحقائب قرب المدخل. أقدم قطعة في المتحف جرة فخارية من العصر البرونزي.",
+            "source": "museum_ar.txt",
+            "page": 3
+          },
+          {
+            "text": "متحف الزيتونة متحف خيالي أُنشئ لتجربة أداة RAGProbe. افتُتح المتحف عام 1994 في معصرة زيتون قديمة.",
+            "source": "museum_ar.txt",
+            "page": 1
+          }
+        ],
+        "citations": []
+      },
+      "latency_ms": 2.982799999699637,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "no reference sources",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "no reference sources",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "no reference sources",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the answer has no citations",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the documents do not contain the answer",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "en-01",
+      "question": "How many books can a member borrow at once?",
+      "reference_answer": "Up to six books at a time.",
+      "reference_sources": [
+        {
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "language": "en",
+      "tags": [
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "Members may borrow up to six books at a time.",
+      "contexts": [
+        {
+          "text": "A new membership card is issued on the spot and requires a photo ID. Members may borrow up to six books at a time.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "It holds about 42,000 printed books on three floors. The children's section is on the ground floor next to the main entrance.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "The second floor has four study rooms. Each study room seats up to eight people and can be reserved for two hours.",
+          "source": "library_en.txt",
+          "page": 3
+        },
+        {
+          "text": "Membership is free for residents of the town. Visitors from other towns pay an annual fee of 60 shekels.",
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "citations": [
+        {
+          "quote": "Members may borrow up to six books at a time.",
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "raw_output": {
+        "answer": "Members may borrow up to six books at a time.",
+        "contexts": [
+          {
+            "text": "A new membership card is issued on the spot and requires a photo ID. Members may borrow up to six books at a time.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "It holds about 42,000 printed books on three floors. The children's section is on the ground floor next to the main entrance.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "The second floor has four study rooms. Each study room seats up to eight people and can be reserved for two hours.",
+            "source": "library_en.txt",
+            "page": 3
+          },
+          {
+            "text": "Membership is free for residents of the town. Visitors from other towns pay an annual fee of 60 shekels.",
+            "source": "library_en.txt",
+            "page": 2
+          }
+        ],
+        "citations": [
+          {
+            "quote": "Members may borrow up to six books at a time.",
+            "source": "library_en.txt",
+            "page": 2
+          }
+        ]
+      },
+      "latency_ms": 14.940799999749288,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "Members may borrow up to six books at a time.",
+                "source": "library_en.txt",
+                "page": 2,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "en-02",
+      "question": "How long is the loan period?",
+      "reference_answer": "21 days.",
+      "reference_sources": [
+        {
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "language": "en",
+      "tags": [
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "The loan period is 21 days.",
+      "contexts": [
+        {
+          "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "It holds about 42,000 printed books on three floors. The children's section is on the ground floor next to the main entrance.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "The fine for a late return is half a shekel per day for each book.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "Membership is free for residents of the town. Visitors from other towns pay an annual fee of 60 shekels.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "A new membership card is issued on the spot and requires a photo ID. Members may borrow up to six books at a time.",
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "citations": [
+        {
+          "quote": "The loan period is 21 days.",
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "raw_output": {
+        "answer": "The loan period is 21 days.",
+        "contexts": [
+          {
+            "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "It holds about 42,000 printed books on three floors. The children's section is on the ground floor next to the main entrance.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "The fine for a late return is half a shekel per day for each book.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "Membership is free for residents of the town. Visitors from other towns pay an annual fee of 60 shekels.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "A new membership card is issued on the spot and requires a photo ID. Members may borrow up to six books at a time.",
+            "source": "library_en.txt",
+            "page": 2
+          }
+        ],
+        "citations": [
+          {
+            "quote": "The loan period is 21 days.",
+            "source": "library_en.txt",
+            "page": 2
+          }
+        ]
+      },
+      "latency_ms": 17.217600000094535,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "The loan period is 21 days.",
+                "source": "library_en.txt",
+                "page": 2,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "en-03",
+      "question": "When does the library close on Friday?",
+      "reference_answer": "At 13:00.",
+      "reference_sources": [
+        {
+          "source": "library_en.txt",
+          "page": 1
+        }
+      ],
+      "language": "en",
+      "tags": [
+        "hours"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "The library is open from Sunday to Thursday between 9:00 and 20:00.",
+      "contexts": [
+        {
+          "text": "The library is open from Sunday to Thursday between 9:00 and 20:00. On Friday it closes at 13:00.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe. The library opened in 1987 in a former railway station.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "It is closed on Saturday.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "Colour printing is not available. Wireless internet is free and does not require a password.",
+          "source": "library_en.txt",
+          "page": 3
+        },
+        {
+          "text": "Reservations are made on the library website at most seven days in advance. Printing costs 40 agorot per black and white page.",
+          "source": "library_en.txt",
+          "page": 3
+        }
+      ],
+      "citations": [
+        {
+          "quote": "The library is open from Sunday to Thursday between 9:00 and 20:00.",
+          "source": "library_en.txt",
+          "page": 1
+        }
+      ],
+      "raw_output": {
+        "answer": "The library is open from Sunday to Thursday between 9:00 and 20:00.",
+        "contexts": [
+          {
+            "text": "The library is open from Sunday to Thursday between 9:00 and 20:00. On Friday it closes at 13:00.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe. The library opened in 1987 in a former railway station.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "It is closed on Saturday.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "Colour printing is not available. Wireless internet is free and does not require a password.",
+            "source": "library_en.txt",
+            "page": 3
+          },
+          {
+            "text": "Reservations are made on the library website at most seven days in advance. Printing costs 40 agorot per black and white page.",
+            "source": "library_en.txt",
+            "page": 3
+          }
+        ],
+        "citations": [
+          {
+            "quote": "The library is open from Sunday to Thursday between 9:00 and 20:00.",
+            "source": "library_en.txt",
+            "page": 1
+          }
+        ]
+      },
+      "latency_ms": 18.212400000265916,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "The library is open from Sunday to Thursday between 9:00 and 20:00.",
+                "source": "library_en.txt",
+                "page": 1,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "en-04",
+      "question": "What does someone from out of town have to pay every year?",
+      "reference_answer": "60 shekels per year.",
+      "reference_sources": [
+        {
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "language": "en",
+      "tags": [
+        "paraphrase",
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "Visitors from other towns pay an annual fee of 60 shekels.",
+      "contexts": [
+        {
+          "text": "Membership is free for residents of the town. Visitors from other towns pay an annual fee of 60 shekels.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "Colour printing is not available. Wireless internet is free and does not require a password.",
+          "source": "library_en.txt",
+          "page": 3
+        },
+        {
+          "text": "The library is open from Sunday to Thursday between 9:00 and 20:00. On Friday it closes at 13:00.",
+          "source": "library_en.txt",
+          "page": 1
+        }
+      ],
+      "citations": [
+        {
+          "quote": "Visitors from other towns pay an annual fee of 60 shekels.",
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "raw_output": {
+        "answer": "Visitors from other towns pay an annual fee of 60 shekels.",
+        "contexts": [
+          {
+            "text": "Membership is free for residents of the town. Visitors from other towns pay an annual fee of 60 shekels.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "Colour printing is not available. Wireless internet is free and does not require a password.",
+            "source": "library_en.txt",
+            "page": 3
+          },
+          {
+            "text": "The library is open from Sunday to Thursday between 9:00 and 20:00. On Friday it closes at 13:00.",
+            "source": "library_en.txt",
+            "page": 1
+          }
+        ],
+        "citations": [
+          {
+            "quote": "Visitors from other towns pay an annual fee of 60 shekels.",
+            "source": "library_en.txt",
+            "page": 2
+          }
+        ]
+      },
+      "latency_ms": 17.347999999856256,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "Visitors from other towns pay an annual fee of 60 shekels.",
+                "source": "library_en.txt",
+                "page": 2,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 3
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 3
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 3
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "en-05",
+      "question": "How far ahead can I book a study room?",
+      "reference_answer": "At most seven days in advance, on the library website.",
+      "reference_sources": [
+        {
+          "source": "library_en.txt",
+          "page": 3
+        }
+      ],
+      "language": "en",
+      "tags": [
+        "paraphrase"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "Each study room seats up to eight people and can be reserved for two hours.",
+      "contexts": [
+        {
+          "text": "The second floor has four study rooms. Each study room seats up to eight people and can be reserved for two hours.",
+          "source": "library_en.txt",
+          "page": 3
+        },
+        {
+          "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "The fine for a late return is half a shekel per day for each book.",
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "citations": [
+        {
+          "quote": "Each study room seats up to eight people and can be reserved for two hours.",
+          "source": "library_en.txt",
+          "page": 3
+        }
+      ],
+      "raw_output": {
+        "answer": "Each study room seats up to eight people and can be reserved for two hours.",
+        "contexts": [
+          {
+            "text": "The second floor has four study rooms. Each study room seats up to eight people and can be reserved for two hours.",
+            "source": "library_en.txt",
+            "page": 3
+          },
+          {
+            "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "The fine for a late return is half a shekel per day for each book.",
+            "source": "library_en.txt",
+            "page": 2
+          }
+        ],
+        "citations": [
+          {
+            "quote": "Each study room seats up to eight people and can be reserved for two hours.",
+            "source": "library_en.txt",
+            "page": 3
+          }
+        ]
+      },
+      "latency_ms": 7.074799999827519,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "Each study room seats up to eight people and can be reserved for two hours.",
+                "source": "library_en.txt",
+                "page": 3,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 3
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 3
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 3
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "en-06",
+      "question": "Can I print in colour?",
+      "reference_answer": "No, colour printing is not available.",
+      "reference_sources": [
+        {
+          "source": "library_en.txt",
+          "page": 3
+        }
+      ],
+      "language": "en",
+      "tags": [
+        "negation"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "Colour printing is not available.",
+      "contexts": [
+        {
+          "text": "Colour printing is not available. Wireless internet is free and does not require a password.",
+          "source": "library_en.txt",
+          "page": 3
+        },
+        {
+          "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "The second floor has four study rooms. Each study room seats up to eight people and can be reserved for two hours.",
+          "source": "library_en.txt",
+          "page": 3
+        },
+        {
+          "text": "It holds about 42,000 printed books on three floors. The children's section is on the ground floor next to the main entrance.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "Reservations are made on the library website at most seven days in advance. Printing costs 40 agorot per black and white page.",
+          "source": "library_en.txt",
+          "page": 3
+        }
+      ],
+      "citations": [
+        {
+          "quote": "Colour printing is not available.",
+          "source": "library_en.txt",
+          "page": 3
+        }
+      ],
+      "raw_output": {
+        "answer": "Colour printing is not available.",
+        "contexts": [
+          {
+            "text": "Colour printing is not available. Wireless internet is free and does not require a password.",
+            "source": "library_en.txt",
+            "page": 3
+          },
+          {
+            "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "The second floor has four study rooms. Each study room seats up to eight people and can be reserved for two hours.",
+            "source": "library_en.txt",
+            "page": 3
+          },
+          {
+            "text": "It holds about 42,000 printed books on three floors. The children's section is on the ground floor next to the main entrance.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "Reservations are made on the library website at most seven days in advance. Printing costs 40 agorot per black and white page.",
+            "source": "library_en.txt",
+            "page": 3
+          }
+        ],
+        "citations": [
+          {
+            "quote": "Colour printing is not available.",
+            "source": "library_en.txt",
+            "page": 3
+          }
+        ]
+      },
+      "latency_ms": 5.5440000000999134,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "Colour printing is not available.",
+                "source": "library_en.txt",
+                "page": 3,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "en-07",
+      "question": "What was the building used for before it became a library?",
+      "reference_answer": "It was a railway station.",
+      "reference_sources": [
+        {
+          "source": "library_en.txt",
+          "page": 1
+        }
+      ],
+      "language": "en",
+      "tags": [
+        "paraphrase"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe.",
+      "contexts": [
+        {
+          "text": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe. The library opened in 1987 in a former railway station.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "The fine for a late return is half a shekel per day for each book.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "Membership is free for residents of the town. Visitors from other towns pay an annual fee of 60 shekels.",
+          "source": "library_en.txt",
+          "page": 2
+        },
+        {
+          "text": "The library is open from Sunday to Thursday between 9:00 and 20:00. On Friday it closes at 13:00.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "The second floor has four study rooms. Each study room seats up to eight people and can be reserved for two hours.",
+          "source": "library_en.txt",
+          "page": 3
+        }
+      ],
+      "citations": [
+        {
+          "quote": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe.",
+          "source": "library_en.txt",
+          "page": 1
+        }
+      ],
+      "raw_output": {
+        "answer": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe.",
+        "contexts": [
+          {
+            "text": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe. The library opened in 1987 in a former railway station.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "The fine for a late return is half a shekel per day for each book.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "Membership is free for residents of the town. Visitors from other towns pay an annual fee of 60 shekels.",
+            "source": "library_en.txt",
+            "page": 2
+          },
+          {
+            "text": "The library is open from Sunday to Thursday between 9:00 and 20:00. On Friday it closes at 13:00.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "The second floor has four study rooms. Each study room seats up to eight people and can be reserved for two hours.",
+            "source": "library_en.txt",
+            "page": 3
+          }
+        ],
+        "citations": [
+          {
+            "quote": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe.",
+            "source": "library_en.txt",
+            "page": 1
+          }
+        ]
+      },
+      "latency_ms": 4.987699999674078,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 5
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe.",
+                "source": "library_en.txt",
+                "page": 1,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "en-08",
+      "question": "Who is the director of the library?",
+      "reference_answer": "The documents do not say who the director is.",
+      "reference_sources": [],
+      "language": "en",
+      "tags": [
+        "unanswerable"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "The library opened in 1987 in a former railway station.",
+      "contexts": [
+        {
+          "text": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe. The library opened in 1987 in a former railway station.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "The library is open from Sunday to Thursday between 9:00 and 20:00. On Friday it closes at 13:00.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "Reservations are made on the library website at most seven days in advance. Printing costs 40 agorot per black and white page.",
+          "source": "library_en.txt",
+          "page": 3
+        },
+        {
+          "text": "It holds about 42,000 printed books on three floors. The children's section is on the ground floor next to the main entrance.",
+          "source": "library_en.txt",
+          "page": 1
+        },
+        {
+          "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+          "source": "library_en.txt",
+          "page": 2
+        }
+      ],
+      "citations": [
+        {
+          "quote": "The library opened in 1987 in a former railway station.",
+          "source": "library_en.txt",
+          "page": 1
+        }
+      ],
+      "raw_output": {
+        "answer": "The library opened in 1987 in a former railway station.",
+        "contexts": [
+          {
+            "text": "Cedar Hill Library is a fictional public library used to demonstrate RAGProbe. The library opened in 1987 in a former railway station.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "The library is open from Sunday to Thursday between 9:00 and 20:00. On Friday it closes at 13:00.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "Reservations are made on the library website at most seven days in advance. Printing costs 40 agorot per black and white page.",
+            "source": "library_en.txt",
+            "page": 3
+          },
+          {
+            "text": "It holds about 42,000 printed books on three floors. The children's section is on the ground floor next to the main entrance.",
+            "source": "library_en.txt",
+            "page": 1
+          },
+          {
+            "text": "The loan period is 21 days. A loan can be renewed twice, unless another member has reserved the book.",
+            "source": "library_en.txt",
+            "page": 2
+          }
+        ],
+        "citations": [
+          {
+            "quote": "The library opened in 1987 in a former railway station.",
+            "source": "library_en.txt",
+            "page": 1
+          }
+        ]
+      },
+      "latency_ms": 5.067900000085501,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "no reference sources",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "no reference sources",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "no reference sources",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "The library opened in 1987 in a former railway station.",
+                "source": "library_en.txt",
+                "page": 1,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the documents do not contain the answer",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "he-01",
+      "question": "מה מחיר כרטיס כניסה לילד?",
+      "reference_answer": "20 שקלים.",
+      "reference_sources": [
+        {
+          "source": "garden_he.txt",
+          "page": 2
+        }
+      ],
+      "language": "he",
+      "tags": [
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "מחיר כרטיס כניסה למבוגר הוא 35 שקלים.",
+      "contexts": [
+        {
+          "text": "מחיר כרטיס כניסה למבוגר הוא 35 שקלים. מחיר כרטיס לילד הוא 20 שקלים.",
+          "source": "garden_he.txt",
+          "page": 2
+        },
+        {
+          "text": "החניה חינם בשעתיים הראשונות. לאחר מכן מחיר החניה הוא 8 שקלים לשעה.",
+          "source": "garden_he.txt",
+          "page": 2
+        }
+      ],
+      "citations": [
+        {
+          "quote": "מחיר כרטיס כניסה למבוגר הוא 35 שקלים.",
+          "source": "garden_he.txt",
+          "page": 2
+        }
+      ],
+      "raw_output": {
+        "answer": "מחיר כרטיס כניסה למבוגר הוא 35 שקלים.",
+        "contexts": [
+          {
+            "text": "מחיר כרטיס כניסה למבוגר הוא 35 שקלים. מחיר כרטיס לילד הוא 20 שקלים.",
+            "source": "garden_he.txt",
+            "page": 2
+          },
+          {
+            "text": "החניה חינם בשעתיים הראשונות. לאחר מכן מחיר החניה הוא 8 שקלים לשעה.",
+            "source": "garden_he.txt",
+            "page": 2
+          }
+        ],
+        "citations": [
+          {
+            "quote": "מחיר כרטיס כניסה למבוגר הוא 35 שקלים.",
+            "source": "garden_he.txt",
+            "page": 2
+          }
+        ]
+      },
+      "latency_ms": 4.762899999604997,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 2
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 2
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 2
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "מחיר כרטיס כניסה למבוגר הוא 35 שקלים.",
+                "source": "garden_he.txt",
+                "page": 2,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "he-02",
+      "question": "באיזו שעה נסגר הגן ביום שישי?",
+      "reference_answer": "בשעה 14:00.",
+      "reference_sources": [
+        {
+          "source": "garden_he.txt",
+          "page": 1
+        }
+      ],
+      "language": "he",
+      "tags": [
+        "hours"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "ביום שישי הגן נסגר בשעה 14:00.",
+      "contexts": [
+        {
+          "text": "ביום שישי הגן נסגר בשעה 14:00. בשבת הגן סגור.",
+          "source": "garden_he.txt",
+          "page": 1
+        },
+        {
+          "text": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש. חניון הגן כולל 60 מקומות חניה.",
+          "source": "garden_he.txt",
+          "page": 2
+        },
+        {
+          "text": "הגן הבוטני גבעת האורן הוא גן בדיוני שנכתב להדגמת RAGProbe. הגן נפתח לקהל בשנת 2003 ומשתרע על שטח של 18 דונם.",
+          "source": "garden_he.txt",
+          "page": 1
+        },
+        {
+          "text": "בגן גדלים כ-950 מיני צמחים מחמש יבשות. הגן פתוח בימים ראשון עד חמישי בין השעות 8:00 ל-17:00.",
+          "source": "garden_he.txt",
+          "page": 1
+        }
+      ],
+      "citations": [
+        {
+          "quote": "ביום שישי הגן נסגר בשעה 14:00.",
+          "source": "garden_he.txt",
+          "page": 1
+        }
+      ],
+      "raw_output": {
+        "answer": "ביום שישי הגן נסגר בשעה 14:00.",
+        "contexts": [
+          {
+            "text": "ביום שישי הגן נסגר בשעה 14:00. בשבת הגן סגור.",
+            "source": "garden_he.txt",
+            "page": 1
+          },
+          {
+            "text": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש. חניון הגן כולל 60 מקומות חניה.",
+            "source": "garden_he.txt",
+            "page": 2
+          },
+          {
+            "text": "הגן הבוטני גבעת האורן הוא גן בדיוני שנכתב להדגמת RAGProbe. הגן נפתח לקהל בשנת 2003 ומשתרע על שטח של 18 דונם.",
+            "source": "garden_he.txt",
+            "page": 1
+          },
+          {
+            "text": "בגן גדלים כ-950 מיני צמחים מחמש יבשות. הגן פתוח בימים ראשון עד חמישי בין השעות 8:00 ל-17:00.",
+            "source": "garden_he.txt",
+            "page": 1
+          }
+        ],
+        "citations": [
+          {
+            "quote": "ביום שישי הגן נסגר בשעה 14:00.",
+            "source": "garden_he.txt",
+            "page": 1
+          }
+        ]
+      },
+      "latency_ms": 5.366300000332558,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 4
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 4
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 4
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "ביום שישי הגן נסגר בשעה 14:00.",
+                "source": "garden_he.txt",
+                "page": 1,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "he-03",
+      "question": "כמה עולה החניה אחרי השעתיים הראשונות?",
+      "reference_answer": "8 שקלים לשעה.",
+      "reference_sources": [
+        {
+          "source": "garden_he.txt",
+          "page": 2
+        }
+      ],
+      "language": "he",
+      "tags": [
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "החניה חינם בשעתיים הראשונות.",
+      "contexts": [
+        {
+          "text": "החניה חינם בשעתיים הראשונות. לאחר מכן מחיר החניה הוא 8 שקלים לשעה.",
+          "source": "garden_he.txt",
+          "page": 2
+        },
+        {
+          "text": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש. חניון הגן כולל 60 מקומות חניה.",
+          "source": "garden_he.txt",
+          "page": 2
+        }
+      ],
+      "citations": [
+        {
+          "quote": "החניה חינם בשעתיים הראשונות.",
+          "source": "garden_he.txt",
+          "page": 2
+        }
+      ],
+      "raw_output": {
+        "answer": "החניה חינם בשעתיים הראשונות.",
+        "contexts": [
+          {
+            "text": "החניה חינם בשעתיים הראשונות. לאחר מכן מחיר החניה הוא 8 שקלים לשעה.",
+            "source": "garden_he.txt",
+            "page": 2
+          },
+          {
+            "text": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש. חניון הגן כולל 60 מקומות חניה.",
+            "source": "garden_he.txt",
+            "page": 2
+          }
+        ],
+        "citations": [
+          {
+            "quote": "החניה חינם בשעתיים הראשונות.",
+            "source": "garden_he.txt",
+            "page": 2
+          }
+        ]
+      },
+      "latency_ms": 5.461499999910302,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 2
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 2
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 2
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "החניה חינם בשעתיים הראשונות.",
+                "source": "garden_he.txt",
+                "page": 2,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "he-04",
+      "question": "מה הטמפרטורה בחממה הטרופית?",
+      "reference_answer": "26 מעלות לאורך כל השנה.",
+      "reference_sources": [
+        {
+          "source": "garden_he.txt",
+          "page": 3
+        }
+      ],
+      "language": "he",
+      "tags": [
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "לא מצאתי את התשובה במסמכים.",
+      "contexts": [
+        {
+          "text": "החממה הטרופית נשמרת בטמפרטורה של 26 מעלות לאורך כל השנה. הצמח הוותיק ביותר בחממה הוא דקל שנשתל בשנת 1978.",
+          "source": "garden_he.txt",
+          "page": 3
+        }
+      ],
+      "citations": [],
+      "raw_output": {
+        "answer": "לא מצאתי את התשובה במסמכים.",
+        "contexts": [
+          {
+            "text": "החממה הטרופית נשמרת בטמפרטורה של 26 מעלות לאורך כל השנה. הצמח הוותיק ביותר בחממה הוא דקל שנשתל בשנת 1978.",
+            "source": "garden_he.txt",
+            "page": 3
+          }
+        ],
+        "citations": []
+      },
+      "latency_ms": 3.6116999999649124,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "citation_accuracy",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the answer has no citations",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 1
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 1
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 1
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "he-05",
+      "question": "אפשר לבוא עם הכלב שלי?",
+      "reference_answer": "לא, אסור להכניס כלבים לגן, למעט כלבי נחייה.",
+      "reference_sources": [
+        {
+          "source": "garden_he.txt",
+          "page": 3
+        }
+      ],
+      "language": "he",
+      "tags": [
+        "paraphrase",
+        "negation"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "לא מצאתי את התשובה במסמכים.",
+      "contexts": [],
+      "citations": [],
+      "raw_output": {
+        "answer": "לא מצאתי את התשובה במסמכים.",
+        "contexts": [],
+        "citations": []
+      },
+      "latency_ms": 3.1084000002010725,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "citation_accuracy",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the answer has no citations",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "hit@5",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": null,
+            "retrieved": 0
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": null,
+            "retrieved": 0
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": null,
+            "retrieved": 0
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "he-06",
+      "question": "כמה אנשים יכולים להשתתף בסדנת הגינון?",
+      "reference_answer": "עד 12 משתתפים.",
+      "reference_sources": [
+        {
+          "source": "garden_he.txt",
+          "page": 3
+        }
+      ],
+      "language": "he",
+      "tags": [
+        "numeric"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "לא מצאתי את התשובה במסמכים.",
+      "contexts": [],
+      "citations": [],
+      "raw_output": {
+        "answer": "לא מצאתי את התשובה במסמכים.",
+        "contexts": [],
+        "citations": []
+      },
+      "latency_ms": 5.12029999981678,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": null,
+            "retrieved": 0
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": null,
+            "retrieved": 0
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": null,
+            "retrieved": 0
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the answer has no citations",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 0.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "he-07",
+      "question": "מתי הכניסה חינם לתושבי השכונה?",
+      "reference_answer": "ביום שני הראשון של כל חודש.",
+      "reference_sources": [
+        {
+          "source": "garden_he.txt",
+          "page": 2
+        }
+      ],
+      "language": "he",
+      "tags": [],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש.",
+      "contexts": [
+        {
+          "text": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש. חניון הגן כולל 60 מקומות חניה.",
+          "source": "garden_he.txt",
+          "page": 2
+        },
+        {
+          "text": "החניה חינם בשעתיים הראשונות. לאחר מכן מחיר החניה הוא 8 שקלים לשעה.",
+          "source": "garden_he.txt",
+          "page": 2
+        }
+      ],
+      "citations": [
+        {
+          "quote": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש.",
+          "source": "garden_he.txt",
+          "page": 2
+        }
+      ],
+      "raw_output": {
+        "answer": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש.",
+        "contexts": [
+          {
+            "text": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש. חניון הגן כולל 60 מקומות חניה.",
+            "source": "garden_he.txt",
+            "page": 2
+          },
+          {
+            "text": "החניה חינם בשעתיים הראשונות. לאחר מכן מחיר החניה הוא 8 שקלים לשעה.",
+            "source": "garden_he.txt",
+            "page": 2
+          }
+        ],
+        "citations": [
+          {
+            "quote": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש.",
+            "source": "garden_he.txt",
+            "page": 2
+          }
+        ]
+      },
+      "latency_ms": 4.573899999741116,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 2
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 2
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {
+            "first_relevant_rank": 1,
+            "retrieved": 2
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": 1.0,
+          "status": "ok",
+          "reason": "1 of 1 quotes found in the cited source",
+          "details": {
+            "citations": [
+              {
+                "quote": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש.",
+                "source": "garden_he.txt",
+                "page": 2,
+                "found": true,
+                "similarity": 100.0,
+                "checked_against": "document",
+                "problem": null
+              }
+            ]
+          },
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": 1.0,
+          "status": "ok",
+          "reason": null,
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "question_id": "he-08",
+      "question": "מי תכנן את הגן?",
+      "reference_answer": "המסמכים אינם מציינים מי תכנן את הגן.",
+      "reference_sources": [],
+      "language": "he",
+      "tags": [
+        "unanswerable"
+      ],
+      "review_status": "needs_review",
+      "status": "ok",
+      "error": null,
+      "attempts": 1,
+      "answer": "לא מצאתי את התשובה במסמכים.",
+      "contexts": [
+        {
+          "text": "ביום שישי הגן נסגר בשעה 14:00. בשבת הגן סגור.",
+          "source": "garden_he.txt",
+          "page": 1
+        },
+        {
+          "text": "הגן הבוטני גבעת האורן הוא גן בדיוני שנכתב להדגמת RAGProbe. הגן נפתח לקהל בשנת 2003 ומשתרע על שטח של 18 דונם.",
+          "source": "garden_he.txt",
+          "page": 1
+        },
+        {
+          "text": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש. חניון הגן כולל 60 מקומות חניה.",
+          "source": "garden_he.txt",
+          "page": 2
+        },
+        {
+          "text": "בגן גדלים כ-950 מיני צמחים מחמש יבשות. הגן פתוח בימים ראשון עד חמישי בין השעות 8:00 ל-17:00.",
+          "source": "garden_he.txt",
+          "page": 1
+        }
+      ],
+      "citations": [],
+      "raw_output": {
+        "answer": "לא מצאתי את התשובה במסמכים.",
+        "contexts": [
+          {
+            "text": "ביום שישי הגן נסגר בשעה 14:00. בשבת הגן סגור.",
+            "source": "garden_he.txt",
+            "page": 1
+          },
+          {
+            "text": "הגן הבוטני גבעת האורן הוא גן בדיוני שנכתב להדגמת RAGProbe. הגן נפתח לקהל בשנת 2003 ומשתרע על שטח של 18 דונם.",
+            "source": "garden_he.txt",
+            "page": 1
+          },
+          {
+            "text": "הכניסה לתושבי השכונה חינם ביום שני הראשון של כל חודש. חניון הגן כולל 60 מקומות חניה.",
+            "source": "garden_he.txt",
+            "page": 2
+          },
+          {
+            "text": "בגן גדלים כ-950 מיני צמחים מחמש יבשות. הגן פתוח בימים ראשון עד חמישי בין השעות 8:00 ל-17:00.",
+            "source": "garden_he.txt",
+            "page": 1
+          }
+        ],
+        "citations": []
+      },
+      "latency_ms": 3.8463000000774628,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null,
+      "scores": [
+        {
+          "metric": "hit@5",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "no reference sources",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "recall@5",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "no reference sources",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "mrr",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "no reference sources",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_accuracy",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the answer has no citations",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        },
+        {
+          "metric": "citation_presence",
+          "value": null,
+          "status": "not_applicable",
+          "reason": "the documents do not contain the answer",
+          "details": {},
+          "judge_cost_usd": null,
+          "cached": false
+        }
+      ]
+    }
+  ]
+}
