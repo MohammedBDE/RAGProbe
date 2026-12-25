@@ -26,8 +26,8 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
       - run: pip install -e ".[dashboard,dev]"
-      - run: black --check src tests examples
-      - run: ruff check src tests examples
+      - run: black --check src tests examples scripts
+      - run: ruff check src tests examples scripts
       - run: pytest -n auto
 
   # Runs the demo app and fails when its quality drops below the committed baseline.
