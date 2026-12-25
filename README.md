@@ -178,7 +178,35 @@ To accept a new quality level, run with `--export baselines/demo.json` and commi
 
 ## Results
 
-*No results published yet.*
+[CiteLens](configs/citelens.yaml), a RAG app that answers questions about PDFs with citations, measured on 25 December 2026 with two test sets:
+
+| Metric | [Basic questions](data/citelens.jsonl) | [Harder questions](data/citelens_hard.jsonl) |
+|---|---|---|
+| Correctness | 1.000 (12) | 0.862 (29) |
+| Faithfulness | 1.000 (12) | 0.975 (29) |
+| Citation accuracy | 1.000 (12) | 1.000 (29) |
+| Hit@5 | 1.000 (11) | 0.870 (23) |
+| Recall@5 | 1.000 (11) | 0.826 (23) |
+| MRR | 0.848 (11) | 0.717 (23) |
+| Median latency | 2.4 s (12) | 5.4 s (29) |
+
+Correctness by language:
+
+| Test set | Arabic | English | Hebrew |
+|---|---|---|---|
+| Basic | 1.000 (3) | 1.000 (6) | 1.000 (3) |
+| Harder | 0.778 (9) | 0.875 (12) | 0.938 (8) |
+
+The number of questions is in brackets. Retrieval metrics leave out questions the documents do not answer. CiteLens answered with `claude-opus-5` and the judge was `claude-opus-5-6`.
+
+**What the harder set found:** 24 of 29 answers were correct, 2 partially correct and 3 incorrect. In all five misses, retrieval had not returned a page the full answer needed. CiteLens then said the documents did not cover the point, or answered only part of the question. All 8 calculation questions were correct, and it invented no answer to the 6 questions the documents do not answer.
+
+**How far to trust these numbers:**
+
+- The samples are small and cover two short documents, 12 pages in total. The differences between languages are too small to rank them.
+- Each test set was run once.
+- The judge has not been compared with human labels. As a rough check, it graded 11 deliberately wrong or incomplete answers and marked none of them correct.
+- The PDFs are part of the CiteLens project and are not included here.
 
 ## Limitations
 
